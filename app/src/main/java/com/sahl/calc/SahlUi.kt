@@ -336,6 +336,19 @@ object SahlUi {
         setPadding(dp(ctx, 14), dp(ctx, 11), dp(ctx, 14), dp(ctx, 11))
     }
 
+    fun textField(ctx: Context, hint: String, p: Palette): EditText = EditText(ctx).apply {
+        this.hint = hint
+        setHintTextColor(p.muted)
+        setTextColor(p.ink)
+        textSize = 15f
+        isSingleLine = true
+        gravity = Gravity.CENTER_VERTICAL
+        textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+        inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        background = shape(p.surfaceAlt, dp(ctx, 14), dp(ctx, 1), p.ring)
+        setPadding(dp(ctx, 14), dp(ctx, 11), dp(ctx, 14), dp(ctx, 11))
+    }
+
     fun card(ctx: Context, p: Palette, padDp: Int = 14) = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
         background = shape(p.surface, dp(ctx, 20), dp(ctx, 1), p.ring)

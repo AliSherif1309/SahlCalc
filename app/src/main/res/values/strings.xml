@@ -11,7 +11,9 @@
     <string name="close">Close</string>
 
     <string name="tab_calc">Calculator</string>
+    <string name="tab_currency">Currency</string>
     <string name="tab_convert">Units</string>
+    <string name="tab_tools">Tools</string>
     <string name="tab_percent">Percent</string>
 
     <string name="sci_mode">Scientific</string>
@@ -54,6 +56,77 @@
     <string name="cat_speed">Speed</string>
     <string name="cat_data">Data</string>
     <string name="cat_pressure">Pressure</string>
+    <string name="cat_flow_rate">Flow Rate</string>
+    <string name="cat_power">Power</string>
+    <string name="cat_energy">Energy</string>
+
+    <string name="pinned_conversions">Pinned favorites</string>
+    <string name="pin_favorite">Pin favorite</string>
+    <string name="pinned_saved">Pinned to favorites</string>
+    <string name="pinned_removed">Removed from favorites</string>
+    <string name="long_press_unpin">Long-press a chip to unpin</string>
+
+    <string name="currency_title">Currency Converter</string>
+    <string name="currency_amount">Amount</string>
+    <string name="currency_from">From</string>
+    <string name="currency_to">To</string>
+    <string name="currency_swap">Swap currencies</string>
+    <string name="currency_search">Search 150+ currencies</string>
+    <string name="currency_search_hint">Code or name (e.g. QAR, Euro)</string>
+    <string name="currency_refresh">Refresh rates</string>
+    <string name="currency_updating">Updating live rates…</string>
+    <string name="currency_updated_fmt">Updated %1$s</string>
+    <string name="currency_offline_est">Offline estimated rates</string>
+    <string name="currency_offline_kept">Offline — using cached rates</string>
+    <string name="currency_update_failed">Could not refresh rates</string>
+    <string name="currency_pinned_board">Pinned currencies</string>
+    <string name="currency_rate_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="currency_just_now">just now</string>
+    <string name="currency_mins_ago_fmt">%1$s min ago</string>
+    <string name="currency_hours_ago_fmt">%1$s hr ago</string>
+
+    <string name="tools_all">All</string>
+    <string name="tools_date">Date</string>
+    <string name="tools_tip">Tip &amp; Split</string>
+    <string name="tools_loan">Loan</string>
+    <string name="tools_percent">Percent</string>
+
+    <string name="date_calc_title">Date &amp; Duration</string>
+    <string name="date_mode_between">Between dates</string>
+    <string name="date_mode_add">Add / Subtract</string>
+    <string name="date_start">Start date</string>
+    <string name="date_end">End date</string>
+    <string name="date_base">Base date</string>
+    <string name="date_days_offset">Days (+ or −)</string>
+    <string name="date_result_date">Result date</string>
+    <string name="date_total_days_fmt">%1$s days</string>
+    <string name="date_weeks_fmt">%1$s wk, %2$s d</string>
+    <string name="date_ymd_fmt">%1$s y, %2$s m, %3$s d</string>
+    <string name="date_pick">Pick date</string>
+
+    <string name="bill_title">Bill Split &amp; Tip</string>
+    <string name="bill_total">Bill total</string>
+    <string name="bill_tip_pct">Tip (%)</string>
+    <string name="bill_people">Split ways</string>
+    <string name="bill_per_person">Per person</string>
+    <string name="bill_tip_amount">Tip total</string>
+    <string name="bill_tip_per_person">Tip per person</string>
+    <string name="bill_grand_total">Total with tip</string>
+
+    <string name="loan_title">Installment &amp; Loan</string>
+    <string name="loan_principal">Loan amount</string>
+    <string name="loan_rate">Annual rate (%)</string>
+    <string name="loan_months">Months</string>
+    <string name="loan_monthly">Monthly payment</string>
+    <string name="loan_total_interest">Total interest</string>
+    <string name="loan_total_payment">Total payable</string>
+    <string name="loan_principal_label">Principal</string>
+
+    <string name="mem_badge_fmt">M: %1$s</string>
+    <string name="mem_saved">Added to memory</string>
+    <string name="mem_subtracted">Subtracted from memory</string>
+    <string name="mem_cleared">Memory cleared</string>
+    <string name="mem_empty">Memory is empty</string>
 
     <string name="convert_value">Value</string>
     <string name="convert_from">From</string>

@@ -11,7 +11,9 @@
     <string name="close">إغلاق</string>
 
     <string name="tab_calc">الحاسبة</string>
+    <string name="tab_currency">العملات</string>
     <string name="tab_convert">الوحدات</string>
+    <string name="tab_tools">حاسبات</string>
     <string name="tab_percent">النسبة</string>
 
     <string name="sci_mode">علمية</string>
@@ -54,6 +56,77 @@
     <string name="cat_speed">السرعة</string>
     <string name="cat_data">البيانات</string>
     <string name="cat_pressure">الضغط</string>
+    <string name="cat_flow_rate">معدل التدفق</string>
+    <string name="cat_power">القدرة</string>
+    <string name="cat_energy">الطاقة</string>
+
+    <string name="pinned_conversions">التحويلات المثبتة</string>
+    <string name="pin_favorite">تثبيت التحويل</string>
+    <string name="pinned_saved">تم التثبيت في المفضلة</string>
+    <string name="pinned_removed">تمت الإزالة من المفضلة</string>
+    <string name="long_press_unpin">اضغط مطولاً على البطاقة لإلغاء التثبيت</string>
+
+    <string name="currency_title">محول العملات</string>
+    <string name="currency_amount">المبلغ</string>
+    <string name="currency_from">من</string>
+    <string name="currency_to">إلى</string>
+    <string name="currency_swap">تبديل العملتين</string>
+    <string name="currency_search">بحث في أكثر من ١٥٠ عملة</string>
+    <string name="currency_search_hint">الرمز أو الاسم (مثل QAR أو يورو)</string>
+    <string name="currency_refresh">تحديث الأسعار</string>
+    <string name="currency_updating">جارٍ تحديث الأسعار…</string>
+    <string name="currency_updated_fmt">محدّث %1$s</string>
+    <string name="currency_offline_est">أسعار تقديرية دون إنترنت</string>
+    <string name="currency_offline_kept">دون إنترنت — استخدام آخر أسعار محفوظة</string>
+    <string name="currency_update_failed">تعذّر تحديث الأسعار</string>
+    <string name="currency_pinned_board">العملات المثبتة</string>
+    <string name="currency_rate_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="currency_just_now">الآن</string>
+    <string name="currency_mins_ago_fmt">منذ %1$s د</string>
+    <string name="currency_hours_ago_fmt">منذ %1$s س</string>
+
+    <string name="tools_all">الكل</string>
+    <string name="tools_date">التاريخ</string>
+    <string name="tools_tip">الفاتورة</string>
+    <string name="tools_loan">الأقساط</string>
+    <string name="tools_percent">النسبة</string>
+
+    <string name="date_calc_title">التاريخ والمدة</string>
+    <string name="date_mode_between">الفرق بين تاريخين</string>
+    <string name="date_mode_add">إضافة / طرح أيام</string>
+    <string name="date_start">تاريخ البداية</string>
+    <string name="date_end">تاريخ النهاية</string>
+    <string name="date_base">التاريخ الأساسي</string>
+    <string name="date_days_offset">الأيام (+ أو −)</string>
+    <string name="date_result_date">التاريخ الناتج</string>
+    <string name="date_total_days_fmt">%1$s يوم</string>
+    <string name="date_weeks_fmt">%1$s أسبوع، %2$s يوم</string>
+    <string name="date_ymd_fmt">%1$s سنة، %2$s شهر، %3$s يوم</string>
+    <string name="date_pick">اختر التاريخ</string>
+
+    <string name="bill_title">تقسيم الفاتورة والإكرامية</string>
+    <string name="bill_total">إجمالي الفاتورة</string>
+    <string name="bill_tip_pct">الإكرامية (%)</string>
+    <string name="bill_people">عدد الأشخاص</string>
+    <string name="bill_per_person">لكل شخص</string>
+    <string name="bill_tip_amount">إجمالي الإكرامية</string>
+    <string name="bill_tip_per_person">الإكرامية للفرد</string>
+    <string name="bill_grand_total">الإجمالي مع الإكرامية</string>
+
+    <string name="loan_title">حاسبة الأقساط والقرض</string>
+    <string name="loan_principal">مبلغ القرض</string>
+    <string name="loan_rate">نسبة الفائدة السنوية (%)</string>
+    <string name="loan_months">عدد الأشهر</string>
+    <string name="loan_monthly">القسط الشهري</string>
+    <string name="loan_total_interest">إجمالي الفوائد</string>
+    <string name="loan_total_payment">إجمالي السداد</string>
+    <string name="loan_principal_label">الأصل</string>
+
+    <string name="mem_badge_fmt">ذ: %1$s</string>
+    <string name="mem_saved">تمت الإضافة للذاكرة</string>
+    <string name="mem_subtracted">تم الطرح من الذاكرة</string>
+    <string name="mem_cleared">تم مسح الذاكرة</string>
+    <string name="mem_empty">الذاكرة فارغة</string>
 
     <string name="convert_value">القيمة</string>
     <string name="convert_from">من</string>
