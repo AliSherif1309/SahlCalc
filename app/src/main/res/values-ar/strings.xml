@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سهل حاسبة</string>
+    <string name="union_short_label">حاسبة</string>
+
+    <string name="ok">حسناً</string>
+    <string name="cancel">إلغاء</string>
+    <string name="clear">مسح</string>
+    <string name="copy">نسخ</string>
+    <string name="copied">تم النسخ إلى الحافظة</string>
+    <string name="close">إغلاق</string>
+
+    <string name="tab_calc">الحاسبة</string>
+    <string name="tab_convert">الوحدات</string>
+    <string name="tab_percent">النسبة</string>
+
+    <string name="sci_mode">علمية</string>
+    <string name="deg">درجة</string>
+    <string name="rad">راديان</string>
+    <string name="history">السجل</string>
+    <string name="history_empty">لا توجد عمليات بعد</string>
+    <string name="history_hint">اضغط لإعادة استخدام العملية أو نسخ النتيجة</string>
+    <string name="history_clear_title">مسح السجل؟</string>
+    <string name="history_clear_msg">سيؤدي هذا إلى حذف جميع العمليات المحفوظة من هذا الجهاز.</string>
+    <string name="reuse_expression">إعادة استخدام</string>
+    <string name="delete_entry">حذف</string>
+
+    <string name="err_div_zero">لا يمكن القسمة على صفر</string>
+    <string name="err_domain">قيمة غير صالحة</string>
+    <string name="err_syntax">صيغة غير صحيحة</string>
+    <string name="err_overflow">الرقم كبير جداً</string>
+
+    <string name="settings">الإعدادات</string>
+    <string name="numeral_style">شكل الأرقام</string>
+    <string name="numerals_western">غربية (123)</string>
+    <string name="numerals_eastern">عربية (١٢٣)</string>
+    <string name="language">اللغة</string>
+    <string name="lang_system">لغة النظام</string>
+    <string name="lang_en">الإنجليزية</string>
+    <string name="lang_ar">العربية</string>
+    <string name="theme">المظهر</string>
+    <string name="theme_dark">زمردي داكن</string>
+    <string name="theme_light">ورقي فاتح</string>
+    <string name="theme_system">تلقائي (النظام)</string>
+    <string name="check_updates">التحقق من التحديثات</string>
+    <string name="version_fmt">الإصدار %1$s</string>
+    <string name="haptics">اهتزاز الأزرار</string>
+
+    <string name="cat_length">الطول</string>
+    <string name="cat_weight">الوزن</string>
+    <string name="cat_temperature">الحرارة</string>
+    <string name="cat_area">المساحة</string>
+    <string name="cat_volume">الحجم</string>
+    <string name="cat_speed">السرعة</string>
+    <string name="cat_data">البيانات</string>
+    <string name="cat_pressure">الضغط</string>
+
+    <string name="convert_value">القيمة</string>
+    <string name="convert_from">من</string>
+    <string name="convert_to">إلى</string>
+    <string name="swap_units">تبديل الوحدات</string>
+    <string name="all_units">جميع الوحدات</string>
+
+    <string name="pct_of_title">نسبة من قيمة</string>
+    <string name="pct_percent">النسبة (%)</string>
+    <string name="pct_base">القيمة</string>
+    <string name="pct_result">النتيجة</string>
+
+    <string name="pct_change_title">نسبة التغيير</string>
+    <string name="pct_from">من</string>
+    <string name="pct_to">إلى</string>
+    <string name="pct_delta">الفرق</string>
+    <string name="pct_change_label">التغيير</string>
+    <string name="pct_undefined">غير معرّف</string>
+
+    <string name="discount_title">الخصم والضريبة</string>
+    <string name="original_price">السعر الأصلي</string>
+    <string name="discount_pct">الخصم (%)</string>
+    <string name="vat_pct">الضريبة (%)</string>
+    <string name="discount_amount">قيمة الخصم</string>
+    <string name="subtotal">بعد الخصم</string>
+    <string name="vat_amount">قيمة الضريبة</string>
+    <string name="final_price">السعر النهائي</string>
+
+    <string name="desc_backspace">حذف</string>
+    <string name="desc_history">فتح السجل</string>
+    <string name="desc_settings">فتح الإعدادات</string>
+</resources>
