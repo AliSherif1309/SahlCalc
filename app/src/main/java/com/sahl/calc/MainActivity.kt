@@ -52,6 +52,8 @@ class MainActivity : Activity() {
     private var sciContainer: LinearLayout? = null
     private var sciToggleChip: TextView? = null
     private var angleChip: TextView? = null
+    private var displayCardView: LinearLayout? = null
+    private var basicKeyRows: List<LinearLayout> = emptyList()
 
     // Converter state
     private var convCategory = UnitCategory.LENGTH
@@ -236,21 +238,22 @@ class MainActivity : Activity() {
     private fun buildCalculatorTab(): View {
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(this@MainActivity, 14), dp(this@MainActivity, 4), dp(this@MainActivity, 14), dp(this@MainActivity, 10))
+            setPadding(dp(this@MainActivity, 14), dp(this@MainActivity, 6), dp(this@MainActivity, 14), dp(this@MainActivity, 10))
         }
 
-        // Display card (pin modeRow to top padding; shrink only the middle spacer)
+        // Display card: pin modeRow to top padding, shrink only the middle spacer
         val displayCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.TOP
             background = SahlUi.shape(p.surface, dp(this@MainActivity, 24), dp(this@MainActivity, 1), p.ring)
-            setPadding(dp(this@MainActivity, 18), dp(this@MainActivity, 14), dp(this@MainActivity, 18), dp(this@MainActivity, 14))
-        }
+            setPadding(dp(this@MainActivity, 18), dp(this@MainActivity, 12), dp(this@MainActivity, 18), dp(this@MainActivity, 12))
+        }.also { displayCardView = it }
 
-        // Mode chips row inside display card
+        // Mode chips row inside display card (always unclipped at top)
         val modeRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(this@MainActivity, 36)
         }
         val sciChip = SahlUi.chip(this, getString(R.string.sci_mode), p, selected = sciOpen) {
             haptic(displayCard)
@@ -259,6 +262,8 @@ class MainActivity : Activity() {
             sciContainer?.visibility = if (sciOpen) View.VISIBLE else View.GONE
             sciToggleChip?.let { updateChipStyle(it, sciOpen) }
             angleChip?.visibility = if (sciOpen) View.VISIBLE else View.GONE
+            applyCalculatorDensity()
+            updateDisplay()
         }.also { sciToggleChip = it }
 
         val degChip = SahlUi.chip(
@@ -276,27 +281,30 @@ class MainActivity : Activity() {
             visibility = if (sciOpen) View.VISIBLE else View.GONE
         }.also { angleChip = it }
 
+        val copyBtn = SahlUi.iconButton(this, R.drawable.ic_copy, getString(R.string.copy), p, tint = p.muted) {
+            haptic(displayCard)
+            val target = currentCopyValue()
+            if (target.isNotEmpty()) copyText(target)
+        }.apply {
+            layoutParams = LinearLayout.LayoutParams(dp(this@MainActivity, 38), dp(this@MainActivity, 38))
+        }
+
         modeRow.addView(sciChip)
         modeRow.addView(degChip, lp(WRAP_CONTENT, WRAP_CONTENT, start = dp(this, 8)))
         modeRow.addView(View(this), lp(0, 1, 1f))
-        modeRow.addView(
-            SahlUi.iconButton(this, R.drawable.ic_copy, getString(R.string.copy), p, tint = p.muted) {
-                haptic(displayCard)
-                val target = currentCopyValue()
-                if (target.isNotEmpty()) copyText(target)
-            },
-        )
-        displayCard.addView(modeRow)
+        modeRow.addView(copyBtn)
+        displayCard.addView(modeRow, lp(MATCH_PARENT, WRAP_CONTENT))
 
-        // Spacer pushes expression/result to bottom
+        // Spacer pushes expression/result to bottom while keeping modeRow pinned at top
         displayCard.addView(View(this), lp(MATCH_PARENT, 0, 1f))
 
         // Expression horizontal scroll (always LTR for clean math order)
         exprView = TextView(this).apply {
-            textSize = 36f
+            textSize = if (sciOpen) 32f else 36f
             setTextColor(p.ink)
             typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
             maxLines = 1
+            includeFontPadding = false
             gravity = Gravity.END
             layoutDirection = View.LAYOUT_DIRECTION_LTR
             textDirection = View.TEXT_DIRECTION_LTR
@@ -306,21 +314,22 @@ class MainActivity : Activity() {
             layoutDirection = View.LAYOUT_DIRECTION_LTR
             addView(exprView, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.END))
         }
-        displayCard.addView(exprScroll, lp(MATCH_PARENT, WRAP_CONTENT, top = dp(this, 6)))
+        displayCard.addView(exprScroll, lp(MATCH_PARENT, WRAP_CONTENT, top = dp(this, 4)))
 
         // Live preview result
         previewView = TextView(this).apply {
-            textSize = 22f
+            textSize = 20f
             setTextColor(p.muted)
+            includeFontPadding = false
             gravity = Gravity.END
             maxLines = 1
             layoutDirection = View.LAYOUT_DIRECTION_LTR
             textDirection = View.TEXT_DIRECTION_LTR
-            minHeight = dp(this@MainActivity, 32)
+            minHeight = dp(this@MainActivity, 26)
         }
         displayCard.addView(previewView, lp(MATCH_PARENT, WRAP_CONTENT, top = dp(this, 4)))
 
-        col.addView(displayCard, lp(MATCH_PARENT, 0, 1f, bottom = dp(this, 10)))
+        col.addView(displayCard, lp(MATCH_PARENT, 0, 1f, bottom = dp(this, if (sciOpen) 8 else 10)))
 
         // Expandable scientific keypad
         val sciPad = LinearLayout(this).apply {
@@ -330,9 +339,9 @@ class MainActivity : Activity() {
 
         val sciRow1 = listOf("sin" to "sin(", "cos" to "cos(", "tan" to "tan(", "log" to "log(", "ln" to "ln(")
         val sciRow2 = listOf("(" to "(", ")" to ")", "√" to "√(", "xʸ" to "^", "π" to "π", "e" to "e")
-        sciPad.addView(buildKeyRow(sciRow1.map { (lbl, ins) -> KeySpec(lbl, KeyStyle.SCI) { appendExpr(ins) } }, 44))
-        sciPad.addView(buildKeyRow(sciRow2.map { (lbl, ins) -> KeySpec(lbl, KeyStyle.SCI) { appendExpr(ins) } }, 44), lp(top = dp(this, 6)))
-        col.addView(sciPad, lp(MATCH_PARENT, WRAP_CONTENT, bottom = dp(this, 8)))
+        sciPad.addView(buildKeyRow(sciRow1.map { (lbl, ins) -> KeySpec(lbl, KeyStyle.SCI) { appendExpr(ins) } }, 40))
+        sciPad.addView(buildKeyRow(sciRow2.map { (lbl, ins) -> KeySpec(lbl, KeyStyle.SCI) { appendExpr(ins) } }, 40), lp(top = dp(this, 5)))
+        col.addView(sciPad, lp(MATCH_PARENT, WRAP_CONTENT, bottom = dp(this, 6)))
 
         // Basic 4x5 keypad (always LTR so digits read 7-8-9 naturally)
         val keypad = LinearLayout(this).apply {
@@ -372,13 +381,43 @@ class MainActivity : Activity() {
                 KeySpec("=", KeyStyle.EQUALS) { commitEvaluation() },
             ),
         )
+        val rowHeightDp = if (sciOpen) 50 else 60
+        val rowGapDp = if (sciOpen) 6 else 7
+        val createdRows = mutableListOf<LinearLayout>()
         rows.forEachIndexed { idx, rowKeys ->
-            keypad.addView(buildKeyRow(rowKeys, 60), lp(top = if (idx > 0) dp(this, 7) else 0))
+            val r = buildKeyRow(rowKeys, rowHeightDp)
+            createdRows.add(r)
+            keypad.addView(r, lp(top = if (idx > 0) dp(this, rowGapDp) else 0))
         }
+        basicKeyRows = createdRows
         col.addView(keypad)
 
         updateDisplay()
         return col
+    }
+
+    private fun applyCalculatorDensity() {
+        val rowHeightPx = dp(this, if (sciOpen) 50 else 60)
+        val rowGapPx = dp(this, if (sciOpen) 6 else 7)
+        basicKeyRows.forEachIndexed { idx, row ->
+            (row.layoutParams as? LinearLayout.LayoutParams)?.apply {
+                topMargin = if (idx > 0) rowGapPx else 0
+                row.layoutParams = this
+            }
+            for (i in 0 until row.childCount) {
+                val child = row.getChildAt(i)
+                (child.layoutParams as? LinearLayout.LayoutParams)?.apply {
+                    height = rowHeightPx
+                    child.layoutParams = this
+                }
+            }
+        }
+        displayCardView?.let { dc ->
+            (dc.layoutParams as? LinearLayout.LayoutParams)?.apply {
+                bottomMargin = dp(this@MainActivity, if (sciOpen) 8 else 10)
+                dc.layoutParams = this
+            }
+        }
     }
 
     private enum class KeyStyle { NUM, OP, SCI, CLEAR, BACKSPACE, EQUALS }
@@ -569,11 +608,20 @@ class MainActivity : Activity() {
         exprScroll?.post { exprScroll?.fullScroll(View.FOCUS_RIGHT) }
     }
 
-    private fun fitExprSize(len: Int): Float = when {
-        len <= 10 -> 38f
-        len <= 14 -> 31f
-        len <= 20 -> 25f
-        else -> 21f
+    private fun fitExprSize(len: Int): Float = if (sciOpen) {
+        when {
+            len <= 10 -> 32f
+            len <= 14 -> 27f
+            len <= 20 -> 23f
+            else -> 20f
+        }
+    } else {
+        when {
+            len <= 10 -> 38f
+            len <= 14 -> 31f
+            len <= 20 -> 25f
+            else -> 21f
+        }
     }
 
     private fun currentCopyValue(): String {
