@@ -33,12 +33,12 @@ import java.util.Locale
  * Zero AndroidX / Material, zero AlertDialog.Builder, zero stock Switch/SeekBar.
  */
 object SahlUi {
-    const val EMERALD_BG = 0xFF091E18.toInt()
-    const val EMERALD_SURFACE = 0xFF0E2A22.toInt()
-    const val EMERALD_ELEVATED = 0xFF14382D.toInt()
+    const val EMERALD_BG = 0xFF0F1715.toInt()
+    const val EMERALD_SURFACE = 0xFF18221F.toInt()
+    const val EMERALD_ELEVATED = 0xFF1E2925.toInt()
     const val EMERALD_LIGHT = 0xFF1E8A70.toInt()
     const val EMERALD_CLASSIC = 0xFF0B5D4B.toInt()
-    const val GOLD = 0xFFE5BC54.toInt()
+    const val GOLD = 0xFFE2C25B.toInt()
 
     const val PREFS = "sahl_calc"
 
@@ -46,17 +46,17 @@ object SahlUi {
         val bg = if (dark) EMERALD_BG else 0xFFF4F1EA.toInt()
         val surface = if (dark) EMERALD_SURFACE else 0xFFFFFFFF.toInt()
         val surfaceAlt = if (dark) EMERALD_ELEVATED else 0xFFF7F4EC.toInt()
-        val keyNum = if (dark) 0xFF123329.toInt() else 0xFFFFFFFF.toInt()
-        val keyOp = if (dark) 0xFF1A4638.toInt() else 0xFFE2F2EA.toInt()
-        val keySci = if (dark) 0xFF0C241D.toInt() else 0xFFEDE8DC.toInt()
-        val ink = if (dark) 0xFFEFF5F2.toInt() else 0xFF182420.toInt()
-        val muted = if (dark) 0xFF94ABA2.toInt() else 0xFF5F6E67.toInt()
-        val ring = if (dark) 0xFF1E4A3C.toInt() else 0xFFD9D3C5.toInt()
-        val accent = if (dark) GOLD else EMERALD_CLASSIC
-        val accentSoft = if (dark) 0xFF2B2714.toInt() else 0xFFFFF3CC.toInt()
-        val accentInk = if (dark) 0xFF091E18.toInt() else Color.WHITE
+        val keyNum = if (dark) 0xFF1B2623.toInt() else 0xFFFFFFFF.toInt()
+        val keyOp = if (dark) 0xFF16342A.toInt() else 0xFFE2F2EA.toInt()
+        val keySci = if (dark) 0xFF131C1A.toInt() else 0xFFEDE8DC.toInt()
+        val ink = if (dark) 0xFFEDEBE4.toInt() else 0xFF182420.toInt()
+        val muted = if (dark) 0xFF9BA8A3.toInt() else 0xFF5F6E67.toInt()
+        val ring = if (dark) 0xFF2A3531.toInt() else 0xFFD9D3C5.toInt()
+        val accent = if (dark) EMERALD_LIGHT else EMERALD_CLASSIC
+        val accentSoft = if (dark) 0xFF16342A.toInt() else 0xFFE2F2EA.toInt()
+        val accentInk = Color.WHITE
         val green = if (dark) EMERALD_LIGHT else EMERALD_CLASSIC
-        val greenSoft = if (dark) 0xFF163D30.toInt() else 0xFFE2F2EA.toInt()
+        val greenSoft = if (dark) 0xFF16342A.toInt() else 0xFFE2F2EA.toInt()
         val gold = GOLD
         val red = if (dark) 0xFFF08080.toInt() else 0xFFB23A3A.toInt()
         val redSoft = if (dark) 0xFF3A1E1E.toInt() else 0xFFFBE5E5.toInt()
@@ -499,24 +499,26 @@ object SahlUi {
         setOnClickListener { onClick() }
     }
 
-    /** Custom Sahl pill toggle row (no stock Switch). */
+    /** Custom Sahl pill toggle row (emerald track + subtle gold outline + white thumb). */
     fun toggleRow(ctx: Context, p: Palette, text: String, iconRes: Int, checked: Boolean, onClick: () -> Unit): LinearLayout =
         sheetRow(ctx, p, text, iconRes, onClick = onClick).apply {
-            val thumb = dp(ctx, 16)
+            val thumb = dp(ctx, 18)
+            val offTrack = if (p.dark) 0xFF2B3A35.toInt() else 0xFFD5DCD9.toInt()
+            val goldStroke = Color.argb(180, Color.red(p.gold), Color.green(p.gold), Color.blue(p.gold))
             val track = FrameLayout(ctx).apply {
                 background = shape(
-                    if (checked) p.accent else p.surfaceAlt,
-                    dp(ctx, 12),
-                    dp(ctx, 1),
-                    if (checked) p.accent else p.ring,
+                    if (checked) p.green else offTrack,
+                    dp(ctx, 14),
+                    if (checked) dp(ctx, 1).coerceAtLeast(1) else 0,
+                    if (checked) goldStroke else Color.TRANSPARENT,
                 )
                 addView(
-                    View(ctx).apply { background = oval(if (checked) p.accentInk else p.muted) },
+                    View(ctx).apply { background = oval(Color.WHITE) },
                     FrameLayout.LayoutParams(thumb, thumb, Gravity.CENTER_VERTICAL or (if (checked) Gravity.END else Gravity.START))
-                        .apply { marginStart = dp(ctx, 4); marginEnd = dp(ctx, 4) },
+                        .apply { marginStart = dp(ctx, 3); marginEnd = dp(ctx, 3) },
                 )
             }
-            addView(track, lp(dp(ctx, 42), dp(ctx, 24), start = dp(ctx, 10)))
+            addView(track, lp(dp(ctx, 44), dp(ctx, 26), start = dp(ctx, 10)))
         }
 
     fun optionsSheet(activity: Activity, title: String, options: List<Option>): Dialog {
