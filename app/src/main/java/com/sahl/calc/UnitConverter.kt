@@ -100,6 +100,41 @@ enum class UnitCategory(val id: String, val units: List<UnitDef>) {
             UnitDef("atm", "101325"),
         ),
     ),
+    FLOW_RATE(
+        "flow_rate",
+        listOf(
+            UnitDef("L/min", "1"),
+            UnitDef("mL/min", "0.001"),
+            UnitDef("mL/hr", "0.000016666666666666667"),
+            UnitDef("L/hr", "0.016666666666666667"),
+            UnitDef("L/s", "60"),
+            UnitDef("m³/h", "16.666666666666667"),
+            UnitDef("GPM", "3.785411784"),
+        ),
+    ),
+    POWER(
+        "power",
+        listOf(
+            UnitDef("W", "1"),
+            UnitDef("kW", "1000"),
+            UnitDef("MW", "1000000"),
+            UnitDef("hp", "745.6998715822702"),
+            UnitDef("BTU/h", "0.2930710701722222"),
+            UnitDef("kcal/h", "1.163"),
+        ),
+    ),
+    ENERGY(
+        "energy",
+        listOf(
+            UnitDef("J", "1"),
+            UnitDef("kJ", "1000"),
+            UnitDef("cal", "4.184"),
+            UnitDef("kcal", "4184"),
+            UnitDef("Wh", "3600"),
+            UnitDef("kWh", "3600000"),
+            UnitDef("BTU", "1055.05585262"),
+        ),
+    ),
 }
 
 data class UnitDef(val symbol: String, val factorToBase: String) {

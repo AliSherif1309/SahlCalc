@@ -61,4 +61,21 @@ class UnitConverterTest {
         val same = UnitConverter.convert(BigDecimal("42.7"), unit(UnitCategory.LENGTH, "m"), unit(UnitCategory.LENGTH, "m"), UnitCategory.LENGTH)
         assertEquals(0, same.compareTo(BigDecimal("42.7")))
     }
+
+    @Test fun flowRatePowerAndEnergyConversions() {
+        val lMinToMlHr = UnitConverter.convert(BigDecimal("1"), unit(UnitCategory.FLOW_RATE, "L/min"), unit(UnitCategory.FLOW_RATE, "mL/hr"), UnitCategory.FLOW_RATE)
+        assertEquals(60000.0, lMinToMlHr.toDouble(), 1e-3)
+        val gpmToLMin = UnitConverter.convert(BigDecimal("1"), unit(UnitCategory.FLOW_RATE, "GPM"), unit(UnitCategory.FLOW_RATE, "L/min"), UnitCategory.FLOW_RATE)
+        assertEquals(3.785411784, gpmToLMin.toDouble(), 1e-6)
+
+        val kwToW = UnitConverter.convert(BigDecimal("2.5"), unit(UnitCategory.POWER, "kW"), unit(UnitCategory.POWER, "W"), UnitCategory.POWER)
+        assertEquals(0, kwToW.compareTo(BigDecimal("2500")))
+        val kwToBtuH = UnitConverter.convert(BigDecimal("1"), unit(UnitCategory.POWER, "kW"), unit(UnitCategory.POWER, "BTU/h"), UnitCategory.POWER)
+        assertEquals(3412.1416, kwToBtuH.toDouble(), 0.05)
+
+        val kcalToJ = UnitConverter.convert(BigDecimal("1"), unit(UnitCategory.ENERGY, "kcal"), unit(UnitCategory.ENERGY, "J"), UnitCategory.ENERGY)
+        assertEquals(4184.0, kcalToJ.toDouble(), 1e-6)
+        val kwhToKcal = UnitConverter.convert(BigDecimal("1"), unit(UnitCategory.ENERGY, "kWh"), unit(UnitCategory.ENERGY, "kcal"), UnitCategory.ENERGY)
+        assertEquals(860.42, kwhToKcal.toDouble(), 0.05)
+    }
 }
