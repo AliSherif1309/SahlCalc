@@ -239,10 +239,10 @@ class MainActivity : Activity() {
             setPadding(dp(this@MainActivity, 14), dp(this@MainActivity, 4), dp(this@MainActivity, 14), dp(this@MainActivity, 10))
         }
 
-        // Display card
+        // Display card (pin modeRow to top padding; shrink only the middle spacer)
         val displayCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.BOTTOM
+            gravity = Gravity.TOP
             background = SahlUi.shape(p.surface, dp(this@MainActivity, 24), dp(this@MainActivity, 1), p.ring)
             setPadding(dp(this@MainActivity, 18), dp(this@MainActivity, 14), dp(this@MainActivity, 18), dp(this@MainActivity, 14))
         }
