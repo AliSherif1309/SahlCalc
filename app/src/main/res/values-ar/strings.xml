@@ -4,6 +4,7 @@
     <string name="union_short_label">حاسبة</string>
 
     <string name="ok">حسناً</string>
+    <string name="save">حفظ</string>
     <string name="cancel">إلغاء</string>
     <string name="clear">مسح</string>
     <string name="copy">نسخ</string>
@@ -17,13 +18,34 @@
     <string name="tab_percent">النسبة</string>
 
     <string name="sci_mode">علمية</string>
+    <string name="sci_second">ثانوي</string>
     <string name="deg">درجة</string>
     <string name="rad">راديان</string>
+    <string name="calc_undo">تراجع</string>
+    <string name="calc_send_to">إرسال إلى…</string>
+    <string name="calc_send_currency">محول العملات</string>
+    <string name="calc_send_units">محول الوحدات</string>
+    <string name="calc_send_discount">الخصم والضريبة</string>
+    <string name="calc_send_loan">حاسبة الأقساط</string>
+    <string name="calc_fraction_fmt">≈ %1$s</string>
+    <string name="calc_ans">Ans</string>
+
     <string name="history">السجل</string>
     <string name="history_empty">لا توجد عمليات بعد</string>
-    <string name="history_hint">اضغط لإعادة استخدام العملية أو نسخ النتيجة</string>
+    <string name="history_hint">اضغط لإدراج النتيجة · اضغط مطولاً للخيارات</string>
     <string name="history_clear_title">مسح السجل؟</string>
     <string name="history_clear_msg">سيؤدي هذا إلى حذف جميع العمليات المحفوظة من هذا الجهاز.</string>
+    <string name="history_search_hint">ابحث في السجل أو الملاحظات…</string>
+    <string name="history_edit_note">تعديل الملاحظة</string>
+    <string name="history_note_hint">ملاحظة قصيرة (مثل المشتريات)</string>
+    <string name="history_save_note">حفظ الملاحظة</string>
+    <string name="history_pin">تثبيت</string>
+    <string name="history_unpin">إلغاء التثبيت</string>
+    <string name="history_no_matches">لا توجد نتائج مطابقة</string>
+    <string name="history_time_now">الآن</string>
+    <string name="history_time_min_fmt">%1$sد</string>
+    <string name="history_time_hr_fmt">%1$sس</string>
+    <string name="history_time_day_fmt">%1$sي</string>
     <string name="reuse_expression">إعادة استخدام</string>
     <string name="delete_entry">حذف</string>
 
@@ -59,12 +81,17 @@
     <string name="cat_flow_rate">معدل التدفق</string>
     <string name="cat_power">القدرة</string>
     <string name="cat_energy">الطاقة</string>
+    <string name="cat_time">الزمن</string>
+    <string name="cat_fuel">الوقود</string>
+    <string name="cat_angle">الزاوية</string>
+    <string name="cat_frequency">التردد</string>
 
     <string name="pinned_conversions">التحويلات المثبتة</string>
     <string name="pin_favorite">تثبيت التحويل</string>
     <string name="pinned_saved">تم التثبيت في المفضلة</string>
     <string name="pinned_removed">تمت الإزالة من المفضلة</string>
     <string name="long_press_unpin">اضغط مطولاً على البطاقة لإلغاء التثبيت</string>
+    <string name="conv_search_hint">ابحث عن وحدة (مثل bar، بوصة، فدان)</string>
 
     <string name="currency_title">محول العملات</string>
     <string name="currency_amount">المبلغ</string>
@@ -81,15 +108,86 @@
     <string name="currency_update_failed">تعذّر تحديث الأسعار</string>
     <string name="currency_pinned_board">العملات المثبتة</string>
     <string name="currency_rate_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="currency_custom_rate">سعر مخصص</string>
+    <string name="currency_custom_active_fmt">مخصص: 1 %1$s = %2$s %3$s</string>
+    <string name="currency_custom_title">سعر صرف مخصص</string>
+    <string name="currency_custom_hint_fmt">سعر 1 %1$s بعملة %2$s</string>
+    <string name="currency_use_live">استخدام السعر المباشر</string>
+    <string name="currency_save_rate">حفظ السعر</string>
+    <string name="currency_pin">تثبيت</string>
+    <string name="currency_unpin">إلغاء التثبيت</string>
+    <string name="currency_pinned_msg">تم التثبيت في لوحة العملات</string>
+    <string name="currency_unpinned_msg">تمت الإزالة من لوحة العملات</string>
     <string name="currency_just_now">الآن</string>
     <string name="currency_mins_ago_fmt">منذ %1$s د</string>
     <string name="currency_hours_ago_fmt">منذ %1$s س</string>
 
     <string name="tools_all">الكل</string>
+    <string name="tools_zakat">الزكاة</string>
     <string name="tools_date">التاريخ</string>
     <string name="tools_tip">الفاتورة</string>
     <string name="tools_loan">الأقساط</string>
     <string name="tools_percent">النسبة</string>
+    <string name="tools_bmi">الكتلة</string>
+    <string name="tools_prog">مبرمج</string>
+    <string name="tools_eq">معادلات</string>
+
+    <string name="zakat_title">حاسبة الزكاة</string>
+    <string name="zakat_nisab_gold">الذهب (٨٥ جم)</string>
+    <string name="zakat_nisab_silver">الفضة (٥٩٥ جم)</string>
+    <string name="zakat_cash">النقد والمدخرات</string>
+    <string name="zakat_gold_grams">الذهب (جرام)</string>
+    <string name="zakat_gold_price">سعر جرام ذهب ٢٤</string>
+    <string name="zakat_silver_price">سعر جرام الفضة</string>
+    <string name="zakat_investments">استثمارات / تجارة</string>
+    <string name="zakat_debts">الديون المستحقة</string>
+    <string name="zakat_due">تجب الزكاة · ٢٫٥٪</string>
+    <string name="zakat_below_nisab">دون النصاب</string>
+    <string name="zakat_gold_value">قيمة الذهب</string>
+    <string name="zakat_net_wealth">صافي الوعاء الزكوي</string>
+    <string name="zakat_nisab_threshold">حد النصاب</string>
+    <string name="zakat_payable">الزكاة المستحقة</string>
+
+    <string name="bmi_title">مؤشر كتلة الجسم</string>
+    <string name="bmi_metric">متري (كجم/سم)</string>
+    <string name="bmi_imperial">إمبراطوري (رطل/قدم)</string>
+    <string name="bmi_weight_kg">الوزن (كجم)</string>
+    <string name="bmi_height_cm">الطول (سم)</string>
+    <string name="bmi_weight_lb">الوزن (رطل)</string>
+    <string name="bmi_height_ft">قدم</string>
+    <string name="bmi_height_in">بوصة</string>
+    <string name="bmi_age">العمر (اختياري)</string>
+    <string name="bmi_male">ذكر</string>
+    <string name="bmi_female">أنثى</string>
+    <string name="bmi_underweight">نحافة</string>
+    <string name="bmi_healthy">وزن مثالي</string>
+    <string name="bmi_overweight">وزن زائد</string>
+    <string name="bmi_obese">سمنة</string>
+    <string name="bmi_healthy_range">الوزن الصحي</string>
+    <string name="bmi_bmr_label">معدل الأيض اليومي</string>
+    <string name="bmi_bmr_fmt">%1$s سعرة/يوم</string>
+    <string name="bmi_kg_range_fmt">%1$s–%2$s كجم</string>
+
+    <string name="prog_title">المحول الرقمي والمنطقي</string>
+    <string name="prog_input_hint">أدخل القيمة</string>
+    <string name="prog_operand_b">المعامل الثاني / الإزاحة</string>
+    <string name="prog_bitwise">العمليات المنطقية</string>
+    <string name="prog_invalid">رقم غير صالح لهذا النظام</string>
+
+    <string name="eq_title">حل المعادلات</string>
+    <string name="eq_quadratic">تربيعية</string>
+    <string name="eq_linear">خطية ٢×٢</string>
+    <string name="eq_quad_hint">ax² + bx + c = 0</string>
+    <string name="eq_linear_hint">a₁x + b₁y = c₁  |  a₂x + b₂y = c₂</string>
+    <string name="eq_discriminant">المميز (Δ)</string>
+    <string name="eq_vertex">رأس المنحنى (h, k)</string>
+    <string name="eq_roots">الجذور</string>
+    <string name="eq_one_root">جذر مزدوج</string>
+    <string name="eq_complex_roots">جذور مركبة</string>
+    <string name="eq_linear_root">جذر خطي</string>
+    <string name="eq_no_solution">لا يوجد حل</string>
+    <string name="eq_infinite_solutions">عدد لا نهائي من الحلول</string>
+    <string name="eq_solution">الحل</string>
 
     <string name="date_calc_title">التاريخ والمدة</string>
     <string name="date_mode_between">الفرق بين تاريخين</string>
@@ -102,25 +200,41 @@
     <string name="date_total_days_fmt">%1$s يوم</string>
     <string name="date_weeks_fmt">%1$s أسبوع، %2$s يوم</string>
     <string name="date_ymd_fmt">%1$s سنة، %2$s شهر، %3$s يوم</string>
+    <string name="date_workdays_fmt">%1$s يوم عمل</string>
+    <string name="date_weekend_fri_sat">الجمعة–السبت</string>
+    <string name="date_weekend_sat_sun">السبت–الأحد</string>
     <string name="date_pick">اختر التاريخ</string>
 
     <string name="bill_title">تقسيم الفاتورة والإكرامية</string>
     <string name="bill_total">إجمالي الفاتورة</string>
+    <string name="bill_tax_pct">الضريبة (%)</string>
+    <string name="bill_tax_amount">إجمالي الضريبة</string>
     <string name="bill_tip_pct">الإكرامية (%)</string>
     <string name="bill_people">عدد الأشخاص</string>
     <string name="bill_per_person">لكل شخص</string>
     <string name="bill_tip_amount">إجمالي الإكرامية</string>
     <string name="bill_tip_per_person">الإكرامية للفرد</string>
-    <string name="bill_grand_total">الإجمالي مع الإكرامية</string>
+    <string name="bill_grand_total">الإجمالي النهائي</string>
+    <string name="bill_round_up">تقريب لأعلى</string>
 
     <string name="loan_title">حاسبة الأقساط والقرض</string>
     <string name="loan_principal">مبلغ القرض</string>
+    <string name="loan_down_payment">الدفعة المقدمة</string>
+    <string name="loan_financed">المبلغ المموّل</string>
     <string name="loan_rate">نسبة الفائدة السنوية (%)</string>
     <string name="loan_months">عدد الأشهر</string>
+    <string name="loan_reducing">متناقصة</string>
+    <string name="loan_flat">ثابتة</string>
     <string name="loan_monthly">القسط الشهري</string>
     <string name="loan_total_interest">إجمالي الفوائد</string>
     <string name="loan_total_payment">إجمالي السداد</string>
     <string name="loan_principal_label">الأصل</string>
+    <string name="loan_view_schedule">عرض الجدول</string>
+    <string name="loan_schedule_title">جدول السداد الشهري</string>
+    <string name="loan_col_month">#</string>
+    <string name="loan_col_principal">الأصل</string>
+    <string name="loan_col_interest">الفائدة</string>
+    <string name="loan_col_balance">المتبقي</string>
 
     <string name="mem_badge_fmt">ذ: %1$s</string>
     <string name="mem_saved">تمت الإضافة للذاكرة</string>
@@ -150,6 +264,10 @@
     <string name="original_price">السعر الأصلي</string>
     <string name="discount_pct">الخصم (%)</string>
     <string name="vat_pct">الضريبة (%)</string>
+    <string name="vat_mode_add">إضافة ضريبة</string>
+    <string name="vat_mode_reverse">فصل الضريبة</string>
+    <string name="vat_gross_price">السعر شامل الضريبة</string>
+    <string name="vat_net_price">السعر قبل الضريبة</string>
     <string name="discount_amount">قيمة الخصم</string>
     <string name="subtotal">بعد الخصم</string>
     <string name="vat_amount">قيمة الضريبة</string>

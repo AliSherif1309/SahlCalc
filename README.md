@@ -14,21 +14,22 @@
 
 ---
 
-**Sahl Calc (`سهل حاسبة`)** is a fast, zero-permission, offline-first, ad-free scientific calculator, unit converter, and percentage tool (`com.sahl.calc`) built with pure platform Android Views and zero third-party runtime dependencies.
+**Sahl Calc (`سهل حاسبة`)** is a fast, ad-free, bilingual scientific calculator, live currency converter, universal unit converter, and smart everyday & engineering tools suite (`com.sahl.calc`) built with pure platform Android Views and zero third-party runtime dependencies.
 
-> **سهل حاسبة:** حاسبة علمية، محوّل وحدات، وحاسبة نسب وخصومات تعمل بلا إنترنت وبصفر صلاحيات (Zero Permissions) وبدون إعلانات — بهوية الزمرد الداكن والذهب وخط ثمانية المدمج مع دعم كامل للعربية والإنجليزية (RTL/LTR) وتبديل الأرقام (`١٢٣` / `123`).
+> **سهل حاسبة:** حاسبة علمية، محوّل عملات مباشر، محوّل وحدات شامل (١٥ فئة)، وحاسبات يومية وهندسية (الزكاة، الأقساط وجدول السداد، التاريخ الهجري وأيام العمل، تقسيم الفاتورة والضريبة، الخصم وفصل الضريبة، مؤشر الكتلة، المحول الرقمي، وحل المعادلات) — بهوية الزمرد الداكن والذهب وخط ثمانية المدمج مع دعم كامل للعربية والإنجليزية (RTL/LTR) وتبديل الأرقام (`١٢٣` / `123`).
 
 ---
 
-## ✨ Highlights · أبرز المميزات
+## ✨ Highlights · أبرز المميزات (v0.3.0)
 
 | Feature | What it gives you |
 |---|---|
-| 🧮 **Calculator & Scientific Mode** | Exact `BigDecimal`-backed expression parser with operator precedence, parentheses, `sin/cos/tan`, `log/ln`, `√`, `xʸ`, `%`, `π`, `e`, DEG/RAD toggle, live preview, and haptic feedback. |
-| 🕘 **Calculation History** | Local persistent history (last 100 entries) with one-tap expression reuse, copy result, long-press delete, or clear all. |
-| 📏 **Unit Converter** | Offline conversion across 8 categories: Length, Weight, Temperature, Area, Volume, Speed, Data Size (SI & binary), and Pressure (`Pa`, `kPa`, `bar`, `mbar`, `psi`, `mmHg`, `Torr`, `atm`). |
-| ％ **Percentage & Discount** | Instant `X% of Y`, percentage change (`Δ` & `%`), and price after discount + VAT/tax calculators. |
-| 🔒 **Zero Permissions & Pure Platform** | 100% pure Kotlin + Java 17 + Android Views/JDK. Zero third-party runtime dependencies, zero `AndroidManifest` permissions, bundled offline **Thmanyah Sans**, full Arabic RTL, and `١٢٣` / `123` numeral toggle. |
+| 🧮 **Pro Scientific Calculator** | Exact `BigDecimal` parser with live thousands grouping & cursor-safe editing, inline mini-tape, `2nd` inverse/hyperbolic keys (`sin⁻¹`, `cos⁻¹`, `tan⁻¹`, `log₂`, `eˣ`, `∛`, `n!`, `|x|`, `mod`, `Ans`, `±`), smart `()` balancing, undo stack, exact fraction chip (`≈ 3/8`), memory (`MC/MR/M+/M−`), and **Send to…** cross-tab flow. |
+| 💱 **Live Currency Converter** | Offline-cached live rates for 150+ currencies (`open.er-api.com`), inline math expression amounts, custom direct rate override per pair, currency symbols, and a user-customizable pinned multi-currency board. |
+| 📏 **Universal Unit Converter** | Offline conversion across **15 categories** (Length, Weight, Temperature, Area incl. Feddan/Qirat, Volume, Speed, Data Size, Pressure, Flow Rate, Power, Energy, Time, Fuel, Angle, Frequency) with universal bilingual search, inline math input, localized unit names, pinned favorite pairs, and tap-to-target "All units" list. |
+| 🧰 **Smart Everyday & Engineering Tools** | **Zakat Calculator** (Gold/Silver Nisab, 24K/22K/21K/18K), **Loan & Installment** (down payment, reducing/flat modes, full amortization schedule sheet), **Date & Duration** (Umm al-Qura Hijri subtitles & workdays counter with Fri–Sat / Sat–Sun toggle), **Bill Split & Tip** (tax + round-up), **Percent, Discount & Reverse VAT**, **BMI & BMR** (visual scale bar & healthy range), **Programmer & Bitwise** (`DEC/HEX/OCT/BIN` + `AND/OR/XOR/NOT/<< />>`), and **Equation Solver** (Quadratic & 2×2 Linear). |
+| 🕘 **Searchable History** | Last 100 entries with live search, pin-to-top stars, custom notes, relative timestamps, tap-to-insert result, reuse expression chip, and copy. |
+| 🎨 **Pure Platform & Offline Font** | 100% pure Kotlin + Java 17 + Android Views/JDK. Zero third-party runtime dependencies, Dark Emerald & Gold + Warm Parchment themes, bundled offline **Thmanyah Sans**, full Arabic RTL, and `١٢٣` / `123` numeral toggle. |
 
 ---
 

@@ -13,7 +13,13 @@ data class DiscountVatResult(
     val totalSaved: BigDecimal,
 )
 
-/** Quick percentage, % change, and discount/VAT calculation helpers. */
+data class ReverseVatResult(
+    val grossPrice: BigDecimal,
+    val netPrice: BigDecimal,
+    val vatAmount: BigDecimal,
+)
+
+/** Quick percentage, % change, discount/VAT, and reverse VAT calculation helpers. */
 object PercentageCalculator {
     private val MC = MathContext.DECIMAL128
     private val HUNDRED = BigDecimal("100")
@@ -46,6 +52,24 @@ object PercentageCalculator {
             vatAmount = vatAmount,
             finalPrice = finalPrice,
             totalSaved = discountAmount,
+        )
+    }
+
+    fun reverseVat(
+        grossPrice: BigDecimal,
+        vatPercent: BigDecimal,
+    ): ReverseVatResult {
+        val divisor = BigDecimal.ONE.add(vatPercent.divide(HUNDRED, MC), MC)
+        val netPrice = if (divisor.compareTo(BigDecimal.ZERO) == 0) {
+            grossPrice
+        } else {
+            grossPrice.divide(divisor, MC)
+        }
+        val vatAmount = grossPrice.subtract(netPrice, MC)
+        return ReverseVatResult(
+            grossPrice = grossPrice,
+            netPrice = netPrice,
+            vatAmount = vatAmount,
         )
     }
 }

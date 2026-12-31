@@ -32,6 +32,54 @@ class CoreHelpersTest {
         assertEquals(0, disc.subtotalAfterDiscount.compareTo(BigDecimal("160")))
         assertEquals(0, disc.vatAmount.compareTo(BigDecimal("24")))
         assertEquals(0, disc.finalPrice.compareTo(BigDecimal("184")))
+
+        val rev = PercentageCalculator.reverseVat(BigDecimal("115"), BigDecimal("15"))
+        assertEquals(0, rev.netPrice.compareTo(BigDecimal("100")))
+        assertEquals(0, rev.vatAmount.compareTo(BigDecimal("15")))
+    }
+
+    @Test fun liveExpressionGroupingAndCursorMapping() {
+        assertEquals("1,234+5,678.9012", NumeralFormatter.formatExpressionGrouped("1234+5678.9012", NumeralStyle.WESTERN))
+        assertEquals("١,٢٣٤+log٢(١,٠٠٠)", NumeralFormatter.formatExpressionGrouped("1234+log2(1000)", NumeralStyle.EASTERN))
+
+        val raw = "1000+25000"
+        val formatted = NumeralFormatter.formatExpressionGrouped(raw, NumeralStyle.WESTERN)
+        assertEquals("1,000+25,000", formatted)
+        assertEquals(0, NumeralFormatter.rawToFormattedCursor(raw, 0))
+        assertEquals(1, NumeralFormatter.rawToFormattedCursor(raw, 1))
+        assertEquals(3, NumeralFormatter.rawToFormattedCursor(raw, 2))
+        assertEquals(formatted.length, NumeralFormatter.rawToFormattedCursor(raw, raw.length))
+
+        for (rawPos in 0..raw.length) {
+            val fmtPos = NumeralFormatter.rawToFormattedCursor(raw, rawPos)
+            assertEquals(rawPos, NumeralFormatter.formattedToRawCursor(formatted, fmtPos))
+        }
+    }
+
+    @Test fun fractionApproximator() {
+        assertEquals("3/8", NumeralFormatter.toFractionString(BigDecimal("0.375"), NumeralStyle.WESTERN))
+        assertEquals("1 1/3", NumeralFormatter.toFractionString(BigDecimal("1.3333333333"), NumeralStyle.WESTERN))
+        assertEquals("−3/4", NumeralFormatter.toFractionString(BigDecimal("-0.75"), NumeralStyle.WESTERN))
+        assertEquals("٣/٨", NumeralFormatter.toFractionString(BigDecimal("0.375"), NumeralStyle.EASTERN))
+        assertNull(NumeralFormatter.toFractionString(BigDecimal("5"), NumeralStyle.WESTERN))
+        assertNull(NumeralFormatter.toFractionString(BigDecimal("3.14159265359"), NumeralStyle.WESTERN))
+    }
+
+    @Test fun historyFilterNoteAndPinRoundTrip() {
+        val entries = listOf(
+            HistoryEntry("2+2", "4", 1L, note = "grocery", pinned = false),
+            HistoryEntry("10×5", "50", 2L, note = "rent", pinned = true),
+            HistoryEntry("3+7", "10", 3L, note = "", pinned = false),
+        )
+        val decoded = HistoryStore.decode(HistoryStore.encode(entries))
+        assertEquals(entries, decoded)
+
+        val allSorted = HistoryStore.filterEntries(entries, "")
+        assertEquals("10×5", allSorted.first().expression) // pinned first
+
+        val byNote = HistoryStore.filterEntries(entries, "GROCERY")
+        assertEquals(1, byNote.size)
+        assertEquals("2+2", byNote.first().expression)
     }
 
     @Test fun historyStoreCapsAt100AndRoundTrips() {
