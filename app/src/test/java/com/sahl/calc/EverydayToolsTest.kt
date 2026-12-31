@@ -59,4 +59,54 @@ class EverydayToolsTest {
         assertEquals(0.0, zeroRate.totalInterest.toDouble(), 1e-6)
         assertEquals(0f, zeroRate.interestShare, 1e-6f)
     }
+
+    @Test fun workdaysAndHijriDate() {
+        // 2026-01-01 (Thu) to 2026-01-08 (Thu) = 7 days = 5 workdays for both weekend styles
+        val start = LocalDate.of(2026, 1, 1)
+        val end = LocalDate.of(2026, 1, 8)
+        assertEquals(5L, EverydayTools.countWorkdays(start, end, WeekendStyle.FRI_SAT))
+        assertEquals(5L, EverydayTools.countWorkdays(start, end, WeekendStyle.SAT_SUN))
+
+        val hijriEn = EverydayTools.toHijriDateString(start, isArabic = false, NumeralStyle.WESTERN)
+        val hijriAr = EverydayTools.toHijriDateString(start, isArabic = true, NumeralStyle.EASTERN)
+        assertTrue(hijriEn.endsWith("AH"))
+        assertTrue(hijriAr.endsWith("هـ"))
+    }
+
+    @Test fun extendedBillSplitWithTaxAndRoundUp() {
+        val r = EverydayTools.calculateBillSplitExtended(
+            billAmount = BigDecimal("100"),
+            taxPercent = BigDecimal("10"),
+            tipPercent = BigDecimal("15"),
+            people = 3,
+            roundUpPerPerson = true,
+        )
+        assertEquals(125.0, r.grandTotal.toDouble(), 1e-6)
+        assertEquals(41.6666667, r.perPerson.toDouble(), 1e-5)
+        assertEquals(42.0, r.roundedPerPerson.toDouble(), 1e-6)
+    }
+
+    @Test fun detailedLoanReducingAndFlat() {
+        val reducing = EverydayTools.calculateLoanDetailed(
+            price = BigDecimal("12000"),
+            downPayment = BigDecimal("2000"),
+            annualRatePercent = BigDecimal("12"),
+            months = 12,
+            rateType = LoanRateType.REDUCING,
+        )
+        assertEquals(0, reducing.financedPrincipal.compareTo(BigDecimal("10000")))
+        assertEquals(12, reducing.schedule.size)
+        assertEquals(0.0, reducing.schedule.last().remainingBalance.toDouble(), 0.01)
+
+        val flat = EverydayTools.calculateLoanDetailed(
+            price = BigDecimal("12000"),
+            downPayment = BigDecimal("2000"),
+            annualRatePercent = BigDecimal("10"),
+            months = 12,
+            rateType = LoanRateType.FLAT,
+        )
+        assertEquals(1000.0, flat.summary.totalInterest.toDouble(), 0.01)
+        assertEquals(12, flat.schedule.size)
+        assertEquals(0.0, flat.schedule.last().remainingBalance.toDouble(), 0.01)
+    }
 }

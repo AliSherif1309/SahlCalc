@@ -4,6 +4,7 @@
     <string name="union_short_label">Calc</string>
 
     <string name="ok">OK</string>
+    <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="clear">Clear</string>
     <string name="copy">Copy</string>
@@ -17,13 +18,34 @@
     <string name="tab_percent">Percent</string>
 
     <string name="sci_mode">Scientific</string>
+    <string name="sci_second">2nd</string>
     <string name="deg">DEG</string>
     <string name="rad">RAD</string>
+    <string name="calc_undo">Undo</string>
+    <string name="calc_send_to">Send to…</string>
+    <string name="calc_send_currency">Currency converter</string>
+    <string name="calc_send_units">Unit converter</string>
+    <string name="calc_send_discount">Discount &amp; VAT</string>
+    <string name="calc_send_loan">Loan calculator</string>
+    <string name="calc_fraction_fmt">≈ %1$s</string>
+    <string name="calc_ans">Ans</string>
+
     <string name="history">History</string>
     <string name="history_empty">No calculations yet</string>
-    <string name="history_hint">Tap to reuse expression or copy result</string>
+    <string name="history_hint">Tap to insert result · Long-press for options</string>
     <string name="history_clear_title">Clear history?</string>
     <string name="history_clear_msg">This removes all saved calculations from this device.</string>
+    <string name="history_search_hint">Search history or notes…</string>
+    <string name="history_edit_note">Edit note</string>
+    <string name="history_note_hint">Short note (e.g. Groceries)</string>
+    <string name="history_save_note">Save note</string>
+    <string name="history_pin">Pin</string>
+    <string name="history_unpin">Unpin</string>
+    <string name="history_no_matches">No matching calculations</string>
+    <string name="history_time_now">now</string>
+    <string name="history_time_min_fmt">%1$sm</string>
+    <string name="history_time_hr_fmt">%1$sh</string>
+    <string name="history_time_day_fmt">%1$sd</string>
     <string name="reuse_expression">Reuse</string>
     <string name="delete_entry">Delete</string>
 
@@ -59,12 +81,17 @@
     <string name="cat_flow_rate">Flow Rate</string>
     <string name="cat_power">Power</string>
     <string name="cat_energy">Energy</string>
+    <string name="cat_time">Time</string>
+    <string name="cat_fuel">Fuel</string>
+    <string name="cat_angle">Angle</string>
+    <string name="cat_frequency">Frequency</string>
 
     <string name="pinned_conversions">Pinned favorites</string>
     <string name="pin_favorite">Pin favorite</string>
     <string name="pinned_saved">Pinned to favorites</string>
     <string name="pinned_removed">Removed from favorites</string>
     <string name="long_press_unpin">Long-press a chip to unpin</string>
+    <string name="conv_search_hint">Search units (e.g. bar, inch, feddan)</string>
 
     <string name="currency_title">Currency Converter</string>
     <string name="currency_amount">Amount</string>
@@ -81,15 +108,86 @@
     <string name="currency_update_failed">Could not refresh rates</string>
     <string name="currency_pinned_board">Pinned currencies</string>
     <string name="currency_rate_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="currency_custom_rate">Custom rate</string>
+    <string name="currency_custom_active_fmt">Custom: 1 %1$s = %2$s %3$s</string>
+    <string name="currency_custom_title">Custom exchange rate</string>
+    <string name="currency_custom_hint_fmt">Rate for 1 %1$s in %2$s</string>
+    <string name="currency_use_live">Use live rate</string>
+    <string name="currency_save_rate">Save rate</string>
+    <string name="currency_pin">Pin</string>
+    <string name="currency_unpin">Unpin</string>
+    <string name="currency_pinned_msg">Pinned to currency board</string>
+    <string name="currency_unpinned_msg">Removed from currency board</string>
     <string name="currency_just_now">just now</string>
     <string name="currency_mins_ago_fmt">%1$s min ago</string>
     <string name="currency_hours_ago_fmt">%1$s hr ago</string>
 
     <string name="tools_all">All</string>
+    <string name="tools_zakat">Zakat</string>
     <string name="tools_date">Date</string>
     <string name="tools_tip">Tip &amp; Split</string>
     <string name="tools_loan">Loan</string>
     <string name="tools_percent">Percent</string>
+    <string name="tools_bmi">BMI</string>
+    <string name="tools_prog">Programmer</string>
+    <string name="tools_eq">Equations</string>
+
+    <string name="zakat_title">Zakat Calculator</string>
+    <string name="zakat_nisab_gold">Gold (85g)</string>
+    <string name="zakat_nisab_silver">Silver (595g)</string>
+    <string name="zakat_cash">Cash &amp; savings</string>
+    <string name="zakat_gold_grams">Gold (grams)</string>
+    <string name="zakat_gold_price">Gold 24K / g</string>
+    <string name="zakat_silver_price">Silver / g</string>
+    <string name="zakat_investments">Investments / trade</string>
+    <string name="zakat_debts">Deductible debts</string>
+    <string name="zakat_due">Zakat Due · 2.5%</string>
+    <string name="zakat_below_nisab">Below Nisab</string>
+    <string name="zakat_gold_value">Gold value</string>
+    <string name="zakat_net_wealth">Net zakatable wealth</string>
+    <string name="zakat_nisab_threshold">Nisab threshold</string>
+    <string name="zakat_payable">Zakat payable</string>
+
+    <string name="bmi_title">BMI &amp; Body Health</string>
+    <string name="bmi_metric">Metric (kg/cm)</string>
+    <string name="bmi_imperial">Imperial (lb/ft)</string>
+    <string name="bmi_weight_kg">Weight (kg)</string>
+    <string name="bmi_height_cm">Height (cm)</string>
+    <string name="bmi_weight_lb">Weight (lb)</string>
+    <string name="bmi_height_ft">Feet</string>
+    <string name="bmi_height_in">Inches</string>
+    <string name="bmi_age">Age (optional)</string>
+    <string name="bmi_male">Male</string>
+    <string name="bmi_female">Female</string>
+    <string name="bmi_underweight">Underweight</string>
+    <string name="bmi_healthy">Healthy</string>
+    <string name="bmi_overweight">Overweight</string>
+    <string name="bmi_obese">Obese</string>
+    <string name="bmi_healthy_range">Healthy weight</string>
+    <string name="bmi_bmr_label">Daily BMR</string>
+    <string name="bmi_bmr_fmt">%1$s kcal/day</string>
+    <string name="bmi_kg_range_fmt">%1$s–%2$s kg</string>
+
+    <string name="prog_title">Programmer &amp; Base</string>
+    <string name="prog_input_hint">Enter value</string>
+    <string name="prog_operand_b">Operand B / Shift</string>
+    <string name="prog_bitwise">Bitwise operations</string>
+    <string name="prog_invalid">Invalid number for base</string>
+
+    <string name="eq_title">Equation Solver</string>
+    <string name="eq_quadratic">Quadratic</string>
+    <string name="eq_linear">2×2 Linear</string>
+    <string name="eq_quad_hint">ax² + bx + c = 0</string>
+    <string name="eq_linear_hint">a₁x + b₁y = c₁  |  a₂x + b₂y = c₂</string>
+    <string name="eq_discriminant">Discriminant (Δ)</string>
+    <string name="eq_vertex">Vertex (h, k)</string>
+    <string name="eq_roots">Roots</string>
+    <string name="eq_one_root">Double root</string>
+    <string name="eq_complex_roots">Complex roots</string>
+    <string name="eq_linear_root">Linear root</string>
+    <string name="eq_no_solution">No solution</string>
+    <string name="eq_infinite_solutions">Infinite solutions</string>
+    <string name="eq_solution">Solution</string>
 
     <string name="date_calc_title">Date &amp; Duration</string>
     <string name="date_mode_between">Between dates</string>
@@ -102,25 +200,41 @@
     <string name="date_total_days_fmt">%1$s days</string>
     <string name="date_weeks_fmt">%1$s wk, %2$s d</string>
     <string name="date_ymd_fmt">%1$s y, %2$s m, %3$s d</string>
+    <string name="date_workdays_fmt">%1$s workdays</string>
+    <string name="date_weekend_fri_sat">Fri–Sat</string>
+    <string name="date_weekend_sat_sun">Sat–Sun</string>
     <string name="date_pick">Pick date</string>
 
     <string name="bill_title">Bill Split &amp; Tip</string>
     <string name="bill_total">Bill total</string>
+    <string name="bill_tax_pct">Tax (%)</string>
+    <string name="bill_tax_amount">Tax total</string>
     <string name="bill_tip_pct">Tip (%)</string>
     <string name="bill_people">Split ways</string>
     <string name="bill_per_person">Per person</string>
     <string name="bill_tip_amount">Tip total</string>
     <string name="bill_tip_per_person">Tip per person</string>
-    <string name="bill_grand_total">Total with tip</string>
+    <string name="bill_grand_total">Total payable</string>
+    <string name="bill_round_up">Round up</string>
 
     <string name="loan_title">Installment &amp; Loan</string>
     <string name="loan_principal">Loan amount</string>
+    <string name="loan_down_payment">Down payment</string>
+    <string name="loan_financed">Financed amount</string>
     <string name="loan_rate">Annual rate (%)</string>
     <string name="loan_months">Months</string>
+    <string name="loan_reducing">Reducing</string>
+    <string name="loan_flat">Flat</string>
     <string name="loan_monthly">Monthly payment</string>
     <string name="loan_total_interest">Total interest</string>
     <string name="loan_total_payment">Total payable</string>
     <string name="loan_principal_label">Principal</string>
+    <string name="loan_view_schedule">View schedule</string>
+    <string name="loan_schedule_title">Amortization Schedule</string>
+    <string name="loan_col_month">#</string>
+    <string name="loan_col_principal">Principal</string>
+    <string name="loan_col_interest">Interest</string>
+    <string name="loan_col_balance">Balance</string>
 
     <string name="mem_badge_fmt">M: %1$s</string>
     <string name="mem_saved">Added to memory</string>
@@ -150,6 +264,10 @@
     <string name="original_price">Original price</string>
     <string name="discount_pct">Discount (%)</string>
     <string name="vat_pct">VAT / Tax (%)</string>
+    <string name="vat_mode_add">Add VAT</string>
+    <string name="vat_mode_reverse">Reverse VAT</string>
+    <string name="vat_gross_price">Price incl. VAT</string>
+    <string name="vat_net_price">Price excl. VAT</string>
     <string name="discount_amount">Discount saved</string>
     <string name="subtotal">After discount</string>
     <string name="vat_amount">VAT amount</string>

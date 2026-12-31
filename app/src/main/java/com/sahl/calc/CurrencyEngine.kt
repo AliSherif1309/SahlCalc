@@ -100,6 +100,28 @@ object CurrencyEngine {
         "BDT" to "تاكا بنغلاديشية", "NGN" to "نايرا نيجيرية", "KES" to "شلن كيني",
     )
 
+    private val SYMBOLS: Map<String, String> = mapOf(
+        "USD" to "$",
+        "EUR" to "€",
+        "GBP" to "£",
+        "QAR" to "ر.ق",
+        "EGP" to "ج.م",
+        "SAR" to "ر.س",
+        "AED" to "د.إ",
+        "KWD" to "د.ك",
+        "BHD" to "د.ب",
+        "OMR" to "ر.ع",
+        "JOD" to "د.أ",
+        "JPY" to "¥",
+        "CNY" to "¥",
+        "TRY" to "₺",
+        "INR" to "₹",
+        "CHF" to "CHF",
+    )
+
+    fun currencySymbol(code: String): String =
+        SYMBOLS[code.uppercase()] ?: code.uppercase()
+
     fun currencyName(code: String, isArabic: Boolean): String =
         (if (isArabic) NAMES_AR[code] else NAMES_EN[code]) ?: NAMES_EN[code] ?: code
 
@@ -155,6 +177,24 @@ object CurrencyEngine {
         return usd.multiply(BigDecimal.valueOf(toRate), MC)
     }
 
+    /**
+     * Converts [amount] using [customDirectRate] if provided and positive;
+     * otherwise falls back to standard cross-rate conversion via [rates].
+     */
+    fun convertWithOverride(
+        amount: BigDecimal,
+        fromCode: String,
+        toCode: String,
+        rates: Map<String, Double>,
+        customDirectRate: BigDecimal?,
+    ): BigDecimal? {
+        if (fromCode.equals(toCode, ignoreCase = true)) return amount
+        if (customDirectRate != null && customDirectRate > BigDecimal.ZERO) {
+            return amount.multiply(customDirectRate, MC)
+        }
+        return convert(amount, fromCode, toCode, rates)
+    }
+
     /** Filters currency codes by ISO code or localized name query, prioritizing pinned defaults. */
     fun filterCurrencies(
         availableCodes: Collection<String>,
@@ -202,6 +242,8 @@ object CurrencyCacheStore {
     private const val KEY_TS = "currency_rates_ts_ms"
     private const val KEY_FROM = "currency_from"
     private const val KEY_TO = "currency_to"
+    private const val KEY_PINNED = "currency_pinned_csv"
+    private const val KEY_CUSTOM_RATE_PREFIX = "currency_custom_rate_"
 
     fun load(ctx: Context): CurrencyRatesSnapshot {
         val prefs = SahlUi.prefs(ctx)
@@ -228,5 +270,52 @@ object CurrencyCacheStore {
             .putString(KEY_FROM, from.uppercase())
             .putString(KEY_TO, to.uppercase())
             .apply()
+    }
+
+    fun loadPinned(ctx: Context): List<String> {
+        val raw = SahlUi.prefs(ctx).getString(KEY_PINNED, null) ?: return CurrencyEngine.PINNED_DEFAULTS
+        val list = raw.split(',').map { it.trim().uppercase() }.filter { it.isNotEmpty() }.distinct()
+        return list.ifEmpty { CurrencyEngine.PINNED_DEFAULTS }
+    }
+
+    fun isPinned(ctx: Context, code: String): Boolean =
+        code.uppercase() in loadPinned(ctx)
+
+    /** Toggles pinned state of [code]. Returns true if now pinned, false if unpinned. */
+    fun togglePinned(ctx: Context, code: String): Boolean {
+        val upper = code.uppercase()
+        val current = loadPinned(ctx).toMutableList()
+        val nowPinned = if (current.contains(upper)) {
+            current.remove(upper)
+            false
+        } else {
+            current.add(0, upper)
+            true
+        }
+        SahlUi.prefs(ctx).edit().putString(KEY_PINNED, current.joinToString(",")).apply()
+        return nowPinned
+    }
+
+    private fun customRateKey(from: String, to: String): String =
+        "${KEY_CUSTOM_RATE_PREFIX}${from.uppercase()}_${to.uppercase()}"
+
+    fun getCustomRate(ctx: Context, from: String, to: String): BigDecimal? {
+        val raw = SahlUi.prefs(ctx).getString(customRateKey(from, to), null) ?: return null
+        return runCatching { BigDecimal(raw) }.getOrNull()?.takeIf { it > BigDecimal.ZERO }
+    }
+
+    fun setCustomRate(ctx: Context, from: String, to: String, rate: BigDecimal?) {
+        val editor = SahlUi.prefs(ctx).edit()
+        val key = customRateKey(from, to)
+        if (rate == null || rate <= BigDecimal.ZERO) {
+            editor.remove(key)
+        } else {
+            editor.putString(key, rate.toPlainString())
+        }
+        editor.apply()
+    }
+
+    fun clearCustomRate(ctx: Context, from: String, to: String) {
+        SahlUi.prefs(ctx).edit().remove(customRateKey(from, to)).apply()
     }
 }

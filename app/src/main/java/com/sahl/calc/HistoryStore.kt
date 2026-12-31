@@ -8,6 +8,8 @@ data class HistoryEntry(
     val expression: String,
     val result: String,
     val timestamp: Long = System.currentTimeMillis(),
+    val note: String = "",
+    val pinned: Boolean = false,
 )
 
 /** Local persistent calculation history (last 100 entries). */
@@ -31,8 +33,43 @@ object HistoryStore {
         return current
     }
 
+    fun togglePin(context: Context, index: Int): List<HistoryEntry> {
+        val current = load(context).toMutableList()
+        if (index in current.indices) {
+            val e = current[index]
+            current[index] = e.copy(pinned = !e.pinned)
+            save(context, current)
+        }
+        return current
+    }
+
+    fun updateNote(context: Context, index: Int, note: String): List<HistoryEntry> {
+        val current = load(context).toMutableList()
+        if (index in current.indices) {
+            val e = current[index]
+            current[index] = e.copy(note = note.trim())
+            save(context, current)
+        }
+        return current
+    }
+
     fun clear(context: Context) {
         SahlUi.prefs(context).edit().remove(PREF_KEY).apply()
+    }
+
+    /** Filters history by expression, result, or note, keeping pinned entries first. */
+    fun filterEntries(entries: List<HistoryEntry>, query: String): List<HistoryEntry> {
+        val q = query.trim().lowercase()
+        val matched = if (q.isEmpty()) {
+            entries
+        } else {
+            entries.filter {
+                it.expression.lowercase().contains(q) ||
+                    it.result.lowercase().contains(q) ||
+                    it.note.lowercase().contains(q)
+            }
+        }
+        return matched.sortedByDescending { it.pinned }
     }
 
     private fun save(context: Context, entries: List<HistoryEntry>) {
@@ -56,7 +93,9 @@ object HistoryStore {
                 JSONObject()
                     .put("expr", e.expression)
                     .put("res", e.result)
-                    .put("ts", e.timestamp),
+                    .put("ts", e.timestamp)
+                    .put("note", e.note)
+                    .put("pinned", e.pinned),
             )
         }
         return arr.toString()
@@ -70,7 +109,15 @@ object HistoryStore {
                 val expr = o.optString("expr")
                 val res = o.optString("res")
                 if (expr.isNotEmpty() && res.isNotEmpty()) {
-                    add(HistoryEntry(expr, res, o.optLong("ts", 0L)))
+                    add(
+                        HistoryEntry(
+                            expression = expr,
+                            result = res,
+                            timestamp = o.optLong("ts", 0L),
+                            note = o.optString("note", ""),
+                            pinned = o.optBoolean("pinned", false),
+                        ),
+                    )
                 }
             }
         }

@@ -78,4 +78,80 @@ class ExpressionEvaluatorTest {
         evalErr("   ", CalcError.SYNTAX_ERROR)
         evalErr("2..", CalcError.SYNTAX_ERROR)
     }
+
+    @Test fun autoCloseParensOnlyClosesOpenParens() {
+        val r1 = ExpressionEvaluator.evaluate("sin(30", AngleUnit.DEG, autoCloseParens = true)
+        assertTrue(r1 is EvalResult.Ok)
+        assertEquals(0.5, (r1 as EvalResult.Ok).value.toDouble(), 1e-10)
+
+        val r2 = ExpressionEvaluator.evaluate("2×(3+4", autoCloseParens = true)
+        assertTrue(r2 is EvalResult.Ok)
+        assertEquals(0, (r2 as EvalResult.Ok).value.compareTo(BigDecimal("14")))
+
+        val dangling = ExpressionEvaluator.evaluate("2+", autoCloseParens = true)
+        assertEquals(EvalResult.Error(CalcError.SYNTAX_ERROR), dangling)
+    }
+
+    @Test fun inverseTrigAndHyperbolic() {
+        assertEquals(30.0, evalOk("asin(0.5)", AngleUnit.DEG).toDouble(), 1e-9)
+        assertEquals(60.0, evalOk("acos(0.5)", AngleUnit.DEG).toDouble(), 1e-9)
+        assertEquals(45.0, evalOk("atan(1)", AngleUnit.DEG).toDouble(), 1e-9)
+        assertEquals(30.0, evalOk("sin⁻¹(0.5)", AngleUnit.DEG).toDouble(), 1e-9)
+        assertEquals(60.0, evalOk("cos⁻¹(0.5)", AngleUnit.DEG).toDouble(), 1e-9)
+        assertEquals(45.0, evalOk("tan⁻¹(1)", AngleUnit.DEG).toDouble(), 1e-9)
+        assertEquals(Math.PI / 6.0, evalOk("asin(0.5)", AngleUnit.RAD).toDouble(), 1e-9)
+        evalErr("asin(1.5)", CalcError.INVALID_DOMAIN)
+        evalErr("acos(-1.1)", CalcError.INVALID_DOMAIN)
+
+        assertEquals(0.0, evalOk("sinh(0)").toDouble(), 1e-10)
+        assertEquals(1.0, evalOk("cosh(0)").toDouble(), 1e-10)
+        assertEquals(0.0, evalOk("tanh(0)").toDouble(), 1e-10)
+        assertEquals(kotlin.math.sinh(1.0), evalOk("sinh(1)").toDouble(), 1e-9)
+    }
+
+    @Test fun cbrtAbsLog2AndExp() {
+        assertEquals(0, evalOk("∛(27)").compareTo(BigDecimal("3")))
+        assertEquals(0, evalOk("∛(−27)").compareTo(BigDecimal("-3")))
+        assertEquals(0, evalOk("cbrt(-8)").compareTo(BigDecimal("-2")))
+        assertEquals(0, evalOk("∛64").compareTo(BigDecimal("4")))
+        assertEquals(0, evalOk("abs(-42.5)").compareTo(BigDecimal("42.5")))
+        assertEquals(3.0, evalOk("log2(8)").toDouble(), 1e-10)
+        evalErr("log2(0)", CalcError.INVALID_DOMAIN)
+        assertEquals(kotlin.math.exp(1.0), evalOk("exp(1)").toDouble(), 1e-9)
+    }
+
+    @Test fun factorialModuloAndAns() {
+        assertEquals(0, evalOk("0!").compareTo(BigDecimal("1")))
+        assertEquals(0, evalOk("5!").compareTo(BigDecimal("120")))
+        assertEquals(0, evalOk("(2+3)!").compareTo(BigDecimal("120")))
+        assertEquals(0, evalOk("3!2").compareTo(BigDecimal("12")))
+        evalErr("(-3)!", CalcError.INVALID_DOMAIN)
+        evalErr("2.5!", CalcError.INVALID_DOMAIN)
+        evalErr("171!", CalcError.OVERFLOW)
+
+        assertEquals(0, evalOk("17 mod 5").compareTo(BigDecimal("2")))
+        assertEquals(0, evalOk("20 mod 4").compareTo(BigDecimal("0")))
+        evalErr("10 mod 0", CalcError.DIVIDE_BY_ZERO)
+
+        val ansNull = ExpressionEvaluator.evaluate("ans+5", ans = null)
+        assertEquals(0, (ansNull as EvalResult.Ok).value.compareTo(BigDecimal("5")))
+        val ansVal = ExpressionEvaluator.evaluate("ANS×2+1", ans = BigDecimal("10"))
+        assertEquals(0, (ansVal as EvalResult.Ok).value.compareTo(BigDecimal("21")))
+    }
+
+    @Test fun smartParenAndEvaluateOrDecimal() {
+        assertEquals("(", ExpressionEvaluator.smartParenToken("", 0))
+        assertEquals("(", ExpressionEvaluator.smartParenToken("sin", 3))
+        assertEquals(")", ExpressionEvaluator.smartParenToken("sin(30", 6))
+        assertEquals("(", ExpressionEvaluator.smartParenToken("sin(30+", 7))
+        assertEquals("(", ExpressionEvaluator.smartParenToken("(2+3)", 5))
+        assertEquals(")", ExpressionEvaluator.smartParenToken("(ans", 4))
+        assertEquals(")", ExpressionEvaluator.smartParenToken("(5!", 3))
+        assertEquals(")", ExpressionEvaluator.smartParenToken("(π", 2))
+
+        assertEquals(0, ExpressionEvaluator.evaluateOrDecimal("150+45")!!.compareTo(BigDecimal("195")))
+        assertEquals(0, ExpressionEvaluator.evaluateOrDecimal("12.5*4")!!.compareTo(BigDecimal("50")))
+        assertEquals(null, ExpressionEvaluator.evaluateOrDecimal("   "))
+        assertEquals(null, ExpressionEvaluator.evaluateOrDecimal("2+"))
+    }
 }

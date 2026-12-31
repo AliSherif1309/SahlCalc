@@ -86,4 +86,22 @@ class CurrencyEngineTest {
         val byArabicName = CurrencyEngine.filterCurrencies(codes, "قطري", isArabic = true)
         assertEquals(listOf("QAR"), byArabicName)
     }
+
+    @Test fun currencySymbolsAndCustomRateOverride() {
+        assertEquals("$", CurrencyEngine.currencySymbol("USD"))
+        assertEquals("ج.م", CurrencyEngine.currencySymbol("EGP"))
+        assertEquals("ر.ق", CurrencyEngine.currencySymbol("QAR"))
+        assertEquals("XYZ", CurrencyEngine.currencySymbol("xyz"))
+
+        val snap = CurrencyEngine.parseRatesJson(sampleJson)!!
+        val overridden = CurrencyEngine.convertWithOverride(
+            BigDecimal("10"), "USD", "EGP", snap.rates, BigDecimal("52.5"),
+        )!!
+        assertEquals(525.0, overridden.toDouble(), 1e-6)
+
+        val fallback = CurrencyEngine.convertWithOverride(
+            BigDecimal("10"), "USD", "EGP", snap.rates, null,
+        )!!
+        assertEquals(500.0, fallback.toDouble(), 1e-6)
+    }
 }
