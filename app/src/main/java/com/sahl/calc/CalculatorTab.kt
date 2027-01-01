@@ -396,6 +396,7 @@ private fun MainActivity.buildKeyRow(keys: List<KeySpec>, heightDp: Int): Linear
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         layoutDirection = View.LAYOUT_DIRECTION_LTR
+        isBaselineAligned = false
     }
     keys.forEachIndexed { i, k ->
         val r = dp(this, if (k.style == KeyStyle.SCI) 12 else 17)
